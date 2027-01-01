@@ -65,7 +65,7 @@ Bu proje şu 4 işi tek paket halinde yapar:
 
 ```bash
 git clone https://github.com/tahirkural/monster-tulpar-perf-button.git
-cd tulpar-perf-key
+cd monster-tulpar-perf-button
 ./install.sh
 ```
 
