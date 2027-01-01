@@ -22,13 +22,33 @@ set_all_cpus() {
     done
 }
 
+clamp_and_write_rapl() {
+    local limit_path="$1"
+    local max_path="$2"
+    local target_uw="$3"
+
+    if [ ! -w "$limit_path" ]; then
+        return
+    fi
+
+    if [ -r "$max_path" ]; then
+        local max_uw
+        max_uw=$(cat "$max_path" 2>/dev/null || echo 0)
+        if [ "$max_uw" -gt 0 ] 2>/dev/null && [ "$target_uw" -gt "$max_uw" ]; then
+            target_uw="$max_uw"
+        fi
+    fi
+
+    write_sysfs "$limit_path" "$target_uw"
+}
+
 set_rapl_watts() {
     local pl1_w="$1"
     local pl2_w="$2"
     local base="/sys/class/powercap/intel-rapl:0"
     if [ -d "$base" ]; then
-        write_sysfs "$base/constraint_0_power_limit_uw" "$((pl1_w * 1000000))"
-        write_sysfs "$base/constraint_1_power_limit_uw" "$((pl2_w * 1000000))"
+        clamp_and_write_rapl "$base/constraint_0_power_limit_uw" "$base/constraint_0_max_power_uw" "$((pl1_w * 1000000))"
+        clamp_and_write_rapl "$base/constraint_1_power_limit_uw" "$base/constraint_1_max_power_uw" "$((pl2_w * 1000000))"
         write_sysfs "$base/enabled" "1"
     fi
 }
