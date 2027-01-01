@@ -101,6 +101,7 @@ chmod +x install.sh
 ## Kaldırma
 
 ```bash
+cd monster-tulpar-perf-button
 ./uninstall.sh
 ```
 
