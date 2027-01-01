@@ -1,4 +1,4 @@
-# Monster Laptoplarda Performans Sürücüsü - Linux
+# Laptoplarda Performans Sürücüsü - Linux
 
 **Monster** (Tongfang/Uniwill kasa) laptoplarda Windows'ta çalışan ancak Linux'ta hiçbir tuş/olay üretmeyen **fiziksel performans modu tuşunu** çalışır hale getiren özel Linux çekirdek sürücüsü, donanım güç profili yöneticisi, canlı Watt izleyici ve termal güvenlik sibobu.
 
